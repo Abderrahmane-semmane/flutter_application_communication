@@ -1,0 +1,35 @@
+name: flutter_application_communication
+description: "connecter-a-l'aise — messagerie locale pour textes et photos."
+publish_to: 'none'
+version: 2.0.0+1
+
+environment:
+  sdk: ^3.11.5
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # Réseau
+  web_socket_channel: ^3.0.3
+  http: ^1.2.2
+  file_selector: ^1.1.0
+  web: ^1.1.1
+
+  # Cryptographie
+  cryptography: ^2.9.0           # AES-256-GCM
+  pointycastle: ^3.9.1           # RSA-2048 keygen + RSA-OAEP-SHA256
+
+  # Stockage sécurisé
+  flutter_secure_storage: ^9.2.2 # Clé RSA privée (DPAPI/Keychain/Keystore)
+  shared_preferences: ^2.3.2     # JWT token + username
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

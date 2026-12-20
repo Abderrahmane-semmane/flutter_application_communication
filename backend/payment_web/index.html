@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>Atelier Paiement — Simulation HTTPS</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="shell bar-inner">
+      <a class="brand" href="/" aria-label="Accueil Atelier Paiement"><span class="brand-icon" aria-hidden="true"></span> Atelier Paiement</a>
+      <span class="demo">Simulation locale</span>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="intro">
+      <h1>Paiement en ligne</h1>
+      <p>Teste un achat fictif et observe la protection de ta connexion HTTPS.</p>
+    </div>
+    <div class="layout">
+      <section class="panel checkout" aria-labelledby="payment-title">
+        <h2 id="payment-title">Moyen de paiement</h2>
+        <p class="secondary">Choisis une carte de démonstration.</p>
+        <form id="payment-form">
+          <fieldset>
+            <legend class="sr-only">Carte de démonstration</legend>
+            <label class="choice">
+              <input type="radio" name="carte_demo" value="demo_4242" checked>
+              <span class="card-icon" aria-hidden="true"></span>
+              <span><strong>Carte de test · 4242</strong><small>Simule un paiement accepté</small></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="carte_demo" value="demo_0002">
+              <span class="card-icon" aria-hidden="true"></span>
+              <span><strong>Carte de test · 0002</strong><small>Simule un paiement refusé</small></span>
+            </label>
+          </fieldset>
+          <button id="pay" type="submit" disabled>Simuler le paiement <span aria-hidden="true">→</span></button>
+          <p id="notice" class="notice" role="status">Vérification de la connexion HTTPS…</p>
+        </form>
+        <section id="result" class="result" aria-labelledby="result-title" hidden>
+          <h3 id="result-title" tabindex="-1"></h3>
+          <p id="result-text"></p>
+          <details>
+            <summary>Voir les données avant chiffrement</summary>
+            <p>Ce que le navigateur remet à TLS avant l’envoi.</p>
+            <pre id="request-data"></pre>
+          </details>
+        </section>
+        <noscript>Active JavaScript pour lancer la simulation.</noscript>
+      </section>
+      <aside class="sidebar" aria-label="Commande et connexion">
+        <section class="panel order" aria-labelledby="order-title">
+          <h2 id="order-title">Ta commande</h2>
+          <div class="product">
+            <div class="book" aria-hidden="true"><span>LE GUIDE<br>DU WEB</span><i></i></div>
+            <div><h3 id="product-name">Le guide du Web</h3><p>Édition numérique · 1 exemplaire</p></div>
+          </div>
+          <div class="total"><span>Total fictif</span><strong id="total">20,00&nbsp;€</strong></div>
+        </section>
+        <section class="panel trace" aria-labelledby="trace-title">
+          <div class="trace-head"><h2 id="trace-title">Connexion HTTPS</h2><span id="tls-version" class="protocol">En cours</span></div>
+          <dl>
+            <div><dt>Chiffrement négocié</dt><dd id="cipher">–</dd></div>
+            <div><dt>IP vue par le serveur</dt><dd id="client-ip">–</dd></div>
+          </dl>
+          <details>
+            <summary>Comment les clés sont établies</summary>
+            <ol>
+              <li><strong>Échange.</strong> Lors d’une première connexion TLS 1.3, ECDHE permet au navigateur et au serveur de calculer un secret commun à partir de leurs valeurs publiques et privées.</li>
+              <li><strong>Identité.</strong> Le navigateur vérifie le certificat local. Le serveur utilise sa clé RSA pour signer la négociation.</li>
+              <li><strong>Chiffrement.</strong> Les clés dérivées du secret commun protègent les échanges. Le serveur affiche ci-dessus la suite réellement utilisée.</li>
+            </ol>
+          </details>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer class="shell footer">Cartes fictives · Aucun débit</footer>
+</body>
+</html>
